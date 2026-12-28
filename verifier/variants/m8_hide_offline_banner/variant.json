@@ -1,0 +1,11 @@
+{
+  "id": "m8",
+  "kind": "mutant",
+  "title": "屏蔽断线提示（横幅恒为在线）",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "browser",
+  "expected_fail": [
+    "offline-banner"
+  ]
+}

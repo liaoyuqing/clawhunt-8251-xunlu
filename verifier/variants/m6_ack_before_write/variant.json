@@ -1,0 +1,13 @@
+{
+  "id": "m6",
+  "kind": "mutant",
+  "title": "notify 先 ack 后写库",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "notify",
+  "expected_fail": [
+    "notify-no-loss-no-extra",
+    "notify-exactly-two-per-alert",
+    "notify-accepted-alerts-stored"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "m4",
+  "kind": "mutant",
+  "title": "只延长读超时、仍缓冲 SSE",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "sse",
+  "expected_fail": [
+    "sse-hello-fast",
+    "sse-alert-unbuffered"
+  ]
+}

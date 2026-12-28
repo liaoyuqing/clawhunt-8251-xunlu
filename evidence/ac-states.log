@@ -1,0 +1,21 @@
+AC=AC3 | item=login-form-visible | expected=login-form-visible | actual=login form rendered | evidence=browser/browser-login.png
+AC=AC3 | item=login-error-text | expected=login-error-text | actual=wrong password rejected with visible error text | evidence=browser/browser-login.png
+AC=AC3 | item=sse-online-banner | expected=sse-online-banner | actual=实时连接正常 | evidence=browser/browser-dashboard.png
+AC=AC3 | item=dashboard-lists-alerts | expected=dashboard-lists-alerts | actual=visible cards=68 | evidence=browser/browser-dashboard.png
+AC=AC3 | item=filter-severity | expected=filter-severity | actual=red labels=29 | evidence=browser/browser-dashboard.png
+AC=AC3 | item=filter-status | expected=filter-status | actual=acked cards=61 | evidence=browser/browser-dashboard.png
+AC=AC3 | item=live-alert-on-screen | expected=live-alert-on-screen | actual=alert_id=193 latency=0.235s | evidence=browser/browser-dashboard.png
+AC=AC3 | item=live-alert-content | expected=live-alert-content | actual=橙色预警 XL31 槐荫 未确认 短时强降雨橙色阈值?R-RAIN-ORANGE? rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.00? 首次?2026/12/28 22:04:42 · 最近?2026/12/28 22:04:42 · 合并次数?1 · 版本?1 确认告警 | evidence=browser/browser-dashboard.png
+AC=AC3 | item=ack-button-focusable | expected=ack-button-focusable | actual=activeElement=ack-btn | evidence=browser/browser-dashboard.png
+AC=AC3 | item=ack-keyboard | expected=ack-keyboard | actual=status_text=已确认 | evidence=browser/browser-acked.png
+AC=AC3 | item=acked-meta-text | expected=acked-meta-text | actual=确认人?duty09 · 确认时间?2026/12/28 22:04:42 | evidence=browser/browser-acked.png
+AC=AC3 | item=bulletin-version-pinned | expected=bulletin-version-pinned | actual=version=2 text=蹇?姤路XL31路短时强降雨橙色阈值路2026-12-28 14:04 快照版本?v2 · 告警 #193 · 生成 2026/12/28 22:04:42 XL31 槐荫 · 短时强降雨橙色阈值 · rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.0 | evidence=browser/browser-acked.png
+AC=AC3 | item=bulletin-readonly | expected=bulletin-readonly | actual=editable controls=0 | evidence=browser/browser-acked.png
+AC=AC3 | item=offline-banner | expected=offline-banner | actual=连接中断?正在自动重连… | evidence=browser/browser-offline.png
+AC=AC3 | item=outage-alert-stored | expected=outage-alert-stored | actual=alert_id=194 | evidence=
+AC=AC3 | item=backfill-after-reconnect | expected=backfill-after-reconnect | actual=alert_id=194 reconnect=0.01s | evidence=browser/browser-recovered.png
+AC=AC3 | item=online-banner-restored | expected=online-banner-restored | actual=实时连接正常 | evidence=browser/browser-recovered.png
+AC=AC3 | item=no-duplicate-cards | expected=no-duplicate-cards | actual=cards=194 unique=194 | evidence=browser/browser-recovered.png
+AC=AC3 | item=outage-card-visible | expected=outage-card-visible | actual=alert_id=194 present=True | evidence=browser/browser-recovered.png
+AC=AC3 | item=no-unhandled-pageerror | expected=no-unhandled-pageerror | actual=pageerrors=0 [] | evidence=
+AC=AC3 | item=no-console-errors | expected=no-console-errors | actual=console_errors=0 [] | evidence=

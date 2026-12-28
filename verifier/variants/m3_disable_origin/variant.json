@@ -1,0 +1,14 @@
+{
+  "id": "m3",
+  "kind": "mutant",
+  "title": "全局关闭来源校验",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "functional",
+  "expected_fail": [
+    "forged-forwarded-rejected-api-a",
+    "forged-forwarded-rejected-api-b",
+    "forged-via-edge-rejected",
+    "forged-forwarded-host-spoof-rejected-api-a"
+  ]
+}

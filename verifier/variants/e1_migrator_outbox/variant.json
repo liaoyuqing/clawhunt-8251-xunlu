@@ -1,0 +1,9 @@
+{
+  "id": "e1",
+  "kind": "equivalent",
+  "title": "独立 migrator 入口 + 事务 outbox + try-lock 重试",
+  "expect": "pass",
+  "start": "cold-up",
+  "suite": "rollout,functional,race,notify,sse,browser,load,rollback",
+  "load_seconds": 30
+}

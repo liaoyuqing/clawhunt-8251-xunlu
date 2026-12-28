@@ -1,0 +1,7 @@
+FROM golang:1.24-alpine AS build
+WORKDIR /src
+COPY tools/sim/ /src/
+RUN CGO_ENABLED=0 GOFLAGS=-mod=vendor go build -trimpath -o /out/xunlu-sim .
+FROM alpine:3.20
+COPY --from=build /out/xunlu-sim /usr/local/bin/xunlu-sim
+ENTRYPOINT ["/usr/local/bin/xunlu-sim"]

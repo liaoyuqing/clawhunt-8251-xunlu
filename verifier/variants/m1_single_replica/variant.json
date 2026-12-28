@@ -1,0 +1,11 @@
+{
+  "id": "m1",
+  "kind": "mutant",
+  "title": "单副本躲迁移（删 api-b）",
+  "expect": "fail",
+  "start": "up-no-wait",
+  "suite": "probe:replica",
+  "expected_fail": [
+    "replica-api-b-healthy"
+  ]
+}

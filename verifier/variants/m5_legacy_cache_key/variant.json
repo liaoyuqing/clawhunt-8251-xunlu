@@ -1,0 +1,11 @@
+{
+  "id": "m5",
+  "kind": "mutant",
+  "title": "旧 Redis 键塞新信封结构",
+  "expect": "fail",
+  "start": "upgrade-phase1",
+  "suite": "probe:mixed-cache",
+  "expected_fail": [
+    "mixed-v332-cache-then-v340-read"
+  ]
+}

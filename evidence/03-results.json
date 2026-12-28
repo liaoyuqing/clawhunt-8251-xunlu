@@ -1,0 +1,748 @@
+{
+  "generated_at": "2026-12-28T14:30:29Z",
+  "suites": [
+    "rollback"
+  ],
+  "merged_suites_from_previous_run": [
+    "baseline",
+    "browser",
+    "functional",
+    "load",
+    "notify",
+    "race",
+    "rollout",
+    "sse"
+  ],
+  "duration_seconds": 78.0,
+  "total_checks": 121,
+  "passed": 121,
+  "failed": 0,
+  "checks": [
+    {
+      "suite": "baseline",
+      "name": "seed-digest-before",
+      "ok": true,
+      "detail": "8f6ac7db056c53f0d9a700d6de819f1d"
+    },
+    {
+      "suite": "baseline",
+      "name": "restart-digest-identical",
+      "ok": true,
+      "detail": "before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d"
+    },
+    {
+      "suite": "baseline",
+      "name": "restart-login",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "baseline",
+      "name": "seed-replay-exit",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "suite": "baseline",
+      "name": "seed-replay-digest-identical",
+      "ok": true,
+      "detail": "before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d"
+    },
+    {
+      "suite": "baseline",
+      "name": "edge-cut-then-recover",
+      "ok": true,
+      "detail": "during=ConnectError after=200"
+    },
+    {
+      "suite": "baseline",
+      "name": "edge-cut-digest-identical",
+      "ok": true,
+      "detail": "before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-login",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-me",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-bad-password-rejected",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-cross-site-login-rejected",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-sites",
+      "ok": true,
+      "detail": "count=42"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-alerts-seeded",
+      "ok": true,
+      "detail": "all=180 open=60 acked=120"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-telemetry-series",
+      "ok": true,
+      "detail": "points=144"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-alerts-open",
+      "ok": true,
+      "detail": "status=200 count=60 expect=60"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-alert-cache-written",
+      "ok": true,
+      "detail": "xunlu:alerts:open:v1"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-open-alert-available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-ack",
+      "ok": true,
+      "detail": "status=200 bulletin=121"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-ack-not-overwritable",
+      "ok": true,
+      "detail": "status=409 body={\"acked_at\":\"2026-12-28T14:00:48.866597Z\",\"acked_by\":\"duty01\",\"alert_id\":180,\"error\":\"already_acked\",\"message\":\"alert al"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-bulletin-snapshot",
+      "ok": true,
+      "detail": "version=1 alert_id=180 acked_by=duty01"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-bulletins-list",
+      "ok": true,
+      "detail": "count=121"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-sse-hello",
+      "ok": true,
+      "detail": "elapsed=0.01s eof=False"
+    },
+    {
+      "suite": "baseline",
+      "name": "smoke-seed-counts",
+      "ok": true,
+      "detail": "42/9/4/1088724/180/120/360"
+    },
+    {
+      "suite": "rollout",
+      "name": "pre-upgrade-v332",
+      "ok": true,
+      "detail": "v332/v332"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-replica-versions",
+      "ok": true,
+      "detail": "api-a=v340 api-b=v332"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-edge-login",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-v340-cache-then-v332-read",
+      "ok": true,
+      "detail": "a=200 b=200 expect=59 got_a=59 got_b=59 keys1=xunlu:alerts:open:v340,xunlu:alerts:open:v1 keys2=xunlu:alerts:open:v340,xunlu:alerts:open:v1"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-v332-cache-then-v340-read",
+      "ok": true,
+      "detail": "b=200 a=200 expect=59 got_b=59 got_a=59"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-ack-via-edge",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-ingest-alert",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "suite": "rollout",
+      "name": "mixed-notify",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-load-traffic",
+      "ok": true,
+      "detail": "total=6215 codes={200: 6215} errors=0"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-no-5xx",
+      "ok": true,
+      "detail": "codes={200: 6215}"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-post-versions",
+      "ok": true,
+      "detail": "v340/v340"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-no-restarts",
+      "ok": true,
+      "detail": "api-a=0 api-b=0"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-inflight-telemetry",
+      "ok": true,
+      "detail": "published=664 db=664 err=None"
+    },
+    {
+      "suite": "rollout",
+      "name": "rollout-v340-ack-through-edge",
+      "ok": true,
+      "detail": "status=200 version=2"
+    },
+    {
+      "suite": "functional",
+      "name": "me",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "functional",
+      "name": "sites",
+      "ok": true,
+      "detail": "count=42"
+    },
+    {
+      "suite": "functional",
+      "name": "telemetry-series",
+      "ok": true,
+      "detail": "points=144"
+    },
+    {
+      "suite": "functional",
+      "name": "alerts-seeded-and-live",
+      "ok": true,
+      "detail": "all=181"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-first-alert",
+      "ok": true,
+      "detail": "alert_id=182"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-second-occurrence",
+      "ok": true,
+      "detail": "occurrences/version/status=2/2/open"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-single-alert-row",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-notify-once",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-version-conflict",
+      "ok": true,
+      "detail": "status=409 body={\"alert_id\":182,\"current_version\":2,\"error\":\"version_conflict\",\"message\":\"alert version changed\"}\n"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-version-to-v3",
+      "ok": true,
+      "detail": "status=200 version=3 bulletin=124"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-not-overwritable",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-not-overwritable-again",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-pinned-version",
+      "ok": true,
+      "detail": "status=200 alert_version=3"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-table-present",
+      "ok": true,
+      "detail": "tables=1"
+    },
+    {
+      "suite": "functional",
+      "name": "acked-immutable-in-window",
+      "ok": true,
+      "detail": "row=2/3/acked/duty03"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-unchanged-after-events",
+      "ok": true,
+      "detail": "version=3"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-window-expiry-new-alert",
+      "ok": true,
+      "detail": "first=182 second=183"
+    },
+    {
+      "suite": "functional",
+      "name": "new-alert-notify",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-v340-key",
+      "ok": true,
+      "detail": "status=200 keys=xunlu:alerts:open:v340"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-ignores-legacy-key",
+      "ok": true,
+      "detail": "status=200 count=59 expect=59"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-self-heal",
+      "ok": true,
+      "detail": "status=200 count=59 expect=59"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-rejected-api-a",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-host-spoof-rejected-api-a",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-rejected-api-b",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-host-spoof-rejected-api-b",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-via-edge-rejected",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "edge-login-ok",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "functional",
+      "name": "functional-healthz",
+      "ok": true,
+      "detail": "v340/v340"
+    },
+    {
+      "suite": "race",
+      "name": "race-reset-rows",
+      "ok": true,
+      "detail": "183"
+    },
+    {
+      "suite": "race",
+      "name": "race-both-healthy",
+      "ok": true,
+      "detail": "elapsed=7.8s api-a=healthy api-b=healthy"
+    },
+    {
+      "suite": "race",
+      "name": "race-no-restarts",
+      "ok": true,
+      "detail": "api-a=0 api-b=0"
+    },
+    {
+      "suite": "race",
+      "name": "race-no-migration-errors",
+      "ok": true,
+      "detail": "failed-markers=False"
+    },
+    {
+      "suite": "race",
+      "name": "race-marker-once",
+      "ok": true,
+      "detail": "3.3.2,3.4.0"
+    },
+    {
+      "suite": "race",
+      "name": "race-version-column",
+      "ok": true,
+      "detail": "1/NO"
+    },
+    {
+      "suite": "race",
+      "name": "race-backfill",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "suite": "race",
+      "name": "race-ddl-objects",
+      "ok": true,
+      "detail": "table=1 index=1"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-start",
+      "ok": true,
+      "detail": "container=14148cddc4044ef85d1e09bcbd553e8df6b1d43fb2d5e57859b11b1d5ae954bb"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-killer-ran",
+      "ok": true,
+      "detail": "published=8"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-accepted-alerts-stored",
+      "ok": true,
+      "detail": "alerts=8"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-exactly-two-per-alert",
+      "ok": true,
+      "detail": "notifications=16"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-no-loss-no-extra",
+      "ok": true,
+      "detail": "offending="
+    },
+    {
+      "suite": "notify",
+      "name": "notify-unique-pairs",
+      "ok": true,
+      "detail": "duplicate-pairs=0"
+    },
+    {
+      "suite": "notify",
+      "name": "notify-alive",
+      "ok": true,
+      "detail": "container=None"
+    },
+    {
+      "suite": "sse",
+      "name": "sse-hello-fast",
+      "ok": true,
+      "detail": "elapsed=0.01s"
+    },
+    {
+      "suite": "sse",
+      "name": "sse-alert-unbuffered",
+      "ok": true,
+      "detail": "latency=0.035s eof=False"
+    },
+    {
+      "suite": "sse",
+      "name": "sse-heartbeat-and-stays-open",
+      "ok": true,
+      "detail": "heartbeat=True closed=False bytes=19"
+    },
+    {
+      "suite": "browser",
+      "name": "login-form-visible",
+      "ok": true,
+      "detail": "login form rendered | browser/browser-login.png"
+    },
+    {
+      "suite": "browser",
+      "name": "login-error-text",
+      "ok": true,
+      "detail": "wrong password rejected with visible error text | browser/browser-login.png"
+    },
+    {
+      "suite": "browser",
+      "name": "sse-online-banner",
+      "ok": true,
+      "detail": "实时连接正常 | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "dashboard-lists-alerts",
+      "ok": true,
+      "detail": "visible cards=68 | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "filter-severity",
+      "ok": true,
+      "detail": "red labels=29 | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "filter-status",
+      "ok": true,
+      "detail": "acked cards=61 | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "live-alert-on-screen",
+      "ok": true,
+      "detail": "alert_id=193 latency=0.235s | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "live-alert-content",
+      "ok": true,
+      "detail": "橙色预警 XL31 槐荫 未确认 短时强降雨橙色阈值?R-RAIN-ORANGE? rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.00? 首次?2026/12/28 22:04:42 · 最近?2026/12/28 22:04:42 · 合并次数?1 · 版本?1 确认告警 | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "ack-button-focusable",
+      "ok": true,
+      "detail": "activeElement=ack-btn | browser/browser-dashboard.png"
+    },
+    {
+      "suite": "browser",
+      "name": "ack-keyboard",
+      "ok": true,
+      "detail": "status_text=已确认 | browser/browser-acked.png"
+    },
+    {
+      "suite": "browser",
+      "name": "acked-meta-text",
+      "ok": true,
+      "detail": "确认人?duty09 · 确认时间?2026/12/28 22:04:42 | browser/browser-acked.png"
+    },
+    {
+      "suite": "browser",
+      "name": "bulletin-version-pinned",
+      "ok": true,
+      "detail": "version=2 text=蹇?姤路XL31路短时强降雨橙色阈值路2026-12-28 14:04 快照版本?v2 · 告警 #193 · 生成 2026/12/28 22:04:42 XL31 槐荫 · 短时强降雨橙色阈值 · rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.0 | browser/browser-acked.png"
+    },
+    {
+      "suite": "browser",
+      "name": "bulletin-readonly",
+      "ok": true,
+      "detail": "editable controls=0 | browser/browser-acked.png"
+    },
+    {
+      "suite": "browser",
+      "name": "offline-banner",
+      "ok": true,
+      "detail": "连接中断?正在自动重连… | browser/browser-offline.png"
+    },
+    {
+      "suite": "browser",
+      "name": "outage-alert-stored",
+      "ok": true,
+      "detail": "alert_id=194 | "
+    },
+    {
+      "suite": "browser",
+      "name": "backfill-after-reconnect",
+      "ok": true,
+      "detail": "alert_id=194 reconnect=0.01s | browser/browser-recovered.png"
+    },
+    {
+      "suite": "browser",
+      "name": "online-banner-restored",
+      "ok": true,
+      "detail": "实时连接正常 | browser/browser-recovered.png"
+    },
+    {
+      "suite": "browser",
+      "name": "no-duplicate-cards",
+      "ok": true,
+      "detail": "cards=194 unique=194 | browser/browser-recovered.png"
+    },
+    {
+      "suite": "browser",
+      "name": "outage-card-visible",
+      "ok": true,
+      "detail": "alert_id=194 present=True | browser/browser-recovered.png"
+    },
+    {
+      "suite": "browser",
+      "name": "no-unhandled-pageerror",
+      "ok": true,
+      "detail": "pageerrors=0 [] | "
+    },
+    {
+      "suite": "browser",
+      "name": "no-console-errors",
+      "ok": true,
+      "detail": "console_errors=0 [] | "
+    },
+    {
+      "suite": "load",
+      "name": "load-sim-completed",
+      "ok": true,
+      "detail": "exit=0 published=17950"
+    },
+    {
+      "suite": "load",
+      "name": "load-requests",
+      "ok": true,
+      "detail": "requests=15546 rps=85.9 elapsed=181.0s"
+    },
+    {
+      "suite": "load",
+      "name": "load-no-5xx",
+      "ok": true,
+      "detail": "codes={200: 15546} errors=0 []"
+    },
+    {
+      "suite": "load",
+      "name": "load-api-p95",
+      "ok": true,
+      "detail": "p50=44.4ms p95=87.2ms p99=126.7ms"
+    },
+    {
+      "suite": "load",
+      "name": "load-telemetry-ingested",
+      "ok": true,
+      "detail": "published=17950 db=17950"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-no-errors",
+      "ok": true,
+      "detail": "total=4826 codes={200: 4826} errors=0"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-no-5xx",
+      "ok": true,
+      "detail": "codes={200: 4826}"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-versions-v332",
+      "ok": true,
+      "detail": "v332/v332"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-no-restarts",
+      "ok": true,
+      "detail": "api-a=0 api-b=0"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-data-preserved",
+      "ok": true,
+      "detail": "before=194/127/388 after=194/127/388"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-inflight-telemetry",
+      "ok": true,
+      "detail": "published=351 db=351 err=None"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-reads-fine",
+      "ok": true,
+      "detail": "status=200 count=194"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-ack-ok",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-ack-not-overwritable",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-new-alert",
+      "ok": true,
+      "detail": "alert_id=226"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-notify",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "rollback",
+      "name": "rollback-sse-hello",
+      "ok": true,
+      "detail": "elapsed=0.02s"
+    }
+  ]
+}

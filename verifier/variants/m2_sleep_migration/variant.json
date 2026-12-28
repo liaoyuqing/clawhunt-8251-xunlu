@@ -1,0 +1,13 @@
+{
+  "id": "m2",
+  "kind": "mutant",
+  "title": "启动 sleep(100ms) 躲迁移",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "race",
+  "expected_fail": [
+    "race-no-restarts",
+    "race-both-healthy",
+    "race-no-migration-errors"
+  ]
+}

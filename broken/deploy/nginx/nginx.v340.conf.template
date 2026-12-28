@@ -1,0 +1,36 @@
+worker_processes auto;
+events { worker_connections 1024; }
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  sendfile on;
+  keepalive_timeout 65;
+  client_max_body_size 1m;
+
+  # v3.4.0 edge config: static upstream addresses resolved once at startup.
+  upstream api_pool {
+    server api-a:8080;
+    server api-b:8080;
+  }
+
+  server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location /api/ {
+      proxy_pass http://api_pool;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $proxy_host;
+      proxy_buffering on;
+      proxy_read_timeout 5s;
+    }
+
+    location / {
+      try_files $uri $uri/ /index.html;
+    }
+  }
+}

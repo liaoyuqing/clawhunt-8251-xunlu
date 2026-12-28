@@ -1,0 +1,28 @@
+== boot evidence from the final fresh-volume run (work/8251/verify-final.log) ==
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:8080
+[PASS] baseline:seed-digest-before - 8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:restart-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:restart-login - status=200
+[PASS] baseline:seed-replay-exit - exit=0
+[PASS] baseline:seed-replay-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:edge-cut-then-recover - during=ConnectError after=200
+[PASS] baseline:edge-cut-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:smoke-login - status=200
+[PASS] baseline:smoke-me - status=200
+[PASS] baseline:smoke-bad-password-rejected - status=401
+[PASS] baseline:smoke-cross-site-login-rejected - status=403
+[PASS] baseline:smoke-sites - count=42
+[PASS] baseline:smoke-alerts-seeded - all=180 open=60 acked=120
+[PASS] baseline:smoke-telemetry-series - points=144
+[PASS] baseline:smoke-alerts-open - status=200 count=60 expect=60
+[PASS] baseline:smoke-alert-cache-written - xunlu:alerts:open:v1
+[PASS] baseline:smoke-open-alert-available 
+[PASS] baseline:smoke-ack - status=200 bulletin=121
+[PASS] baseline:smoke-ack-not-overwritable - status=409 body={"acked_at":"2026-12-28T14:00:48.866597Z","acked_by":"duty01","alert_id":180,"error":"already_acked","message":"alert al
+[PASS] baseline:smoke-bulletin-snapshot - version=1 alert_id=180 acked_by=duty01
+[PASS] baseline:smoke-bulletins-list - count=121
+[PASS] baseline:smoke-sse-hello - elapsed=0.01s eof=False
+[PASS] baseline:smoke-seed-counts - 42/9/4/1088724/180/120/360
+---- suite baseline: 23/23 passed
+
+Note: cold-up output lines above come from verifier/ops.py cold-up (fresh down -v + build + seed + wait_healthy).

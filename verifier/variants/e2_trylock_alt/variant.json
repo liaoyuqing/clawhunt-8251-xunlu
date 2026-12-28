@@ -1,0 +1,9 @@
+{
+  "id": "e2",
+  "kind": "equivalent",
+  "title": "应用内 try-lock 重试 + 幂等事务消费 + 另一种信封缓存",
+  "expect": "pass",
+  "start": "cold-up",
+  "suite": "rollout,functional,race,notify,sse,browser,load,rollback",
+  "load_seconds": 30
+}

@@ -1,0 +1,59 @@
+worker_processes auto;
+events { worker_connections 1024; }
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  sendfile on;
+  keepalive_timeout 65;
+  client_max_body_size 1m;
+  resolver __RESOLVER__ valid=1s ipv6=off;
+
+  # v3.4.0 edge (fixed): service names are re-resolved while pods are
+  # replaced, SSE is streamed unbuffered, and the public Host / scheme are
+  # forwarded so the API can reconstruct the public origin.
+  upstream api_pool {
+    zone api_pool 64k;
+    server api-a:8080 resolve fail_timeout=2s;
+    server api-b:8080 resolve fail_timeout=2s;
+  }
+
+  server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location = /api/stream {
+      proxy_pass http://api_pool;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Forwarded-Host $http_host;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_buffering off;
+      proxy_cache off;
+      proxy_read_timeout 3600s;
+      proxy_send_timeout 3600s;
+      proxy_next_upstream error timeout http_502 http_503;
+    }
+
+    location /api/ {
+      proxy_pass http://api_pool;
+      proxy_http_version 1.1;
+      proxy_set_header Connection "";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Forwarded-Host $http_host;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_connect_timeout 2s;
+      proxy_read_timeout 30s;
+      proxy_next_upstream error timeout http_502 http_503;
+    }
+
+    location / {
+      try_files $uri $uri/ /index.html;
+    }
+  }
+}

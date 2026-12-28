@@ -1,0 +1,17 @@
+{
+  "elapsed_s": 181.0,
+  "writers": 50,
+  "writer_rate_per_s": 2,
+  "published": 17950,
+  "requests": 15546,
+  "rps": 85.9,
+  "codes": {
+    "200": 15546
+  },
+  "errors": 0,
+  "p50_ms": 44.4,
+  "p95_ms": 87.2,
+  "p99_ms": 126.7,
+  "p95_limit_ms": 300,
+  "source": "load-221507"
+}

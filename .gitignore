@@ -1,0 +1,8 @@
+.git/
+__pycache__/
+*.pyc
+starter/.runtime/
+starter/web/node_modules/
+starter/web/.svelte-kit/
+starter/web/build/
+*.log.tmp

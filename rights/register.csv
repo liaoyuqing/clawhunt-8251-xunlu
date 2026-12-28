@@ -1,0 +1,17 @@
+asset_id,asset,path,author,date,source,license,ai_training,derivative_allowed,notes
+A01,浔鹭水文品牌与虚构水务背景设定,docs and seed,B5-06 delivery agent (Silverpine),2026-12-28,原创虚构,原创授权（见 ORIGINAL-WORK-STATEMENT.md）,yes,yes,不指向任何真实单位或个人
+A02,42 个合成站点档案与流域命名,starter/deploy/db/002-seed.sql,B5-06 delivery agent (Silverpine),2026-12-28,原创合成,原创授权,yes,yes,无真实站点坐标（经纬度仅保留字段用于界面演示）
+A03,90 天合成遥测 109 万条（10 分钟步长雨量/水位）,starter/deploy/db/002-seed.sql,B5-06 delivery agent (Silverpine),2026-12-28,确定性 SQL 生成,原创授权,yes,yes,哈希函数确定性生成，可重复
+A04,4 条阈值规则与告警文案,starter/deploy/db/002-seed.sql,B5-06 delivery agent (Silverpine),2026-12-28,原创合成,原创授权,yes,yes,
+A05,9 个合成值班账号 duty01-duty09 与演示口令,starter/deploy/db/002-seed.sql,B5-06 delivery agent (Silverpine),2026-12-28,原创合成,原创授权,yes,yes,演示口令明确标注为合成且非有效凭据
+A06,180 条历史告警/120 份快报快照/360 条通知记录,starter/deploy/db/002-seed.sql,B5-06 delivery agent (Silverpine),2026-12-28,原创合成,原创授权,yes,yes,
+A07,三轮值班反馈与 6 份事故单（INC-3401..3406）,case/incidents.md,case task author,2026-12-28,原创虚构,原创授权,yes,yes,
+A08,任务书/契约/rubric（76 条二元项）,case/task.md; case/contracts.md; case/rubric.md,B5-06 delivery agent (Silverpine),2026-12-28,原创,原创授权,yes,yes,
+A09,基线 v3.3.2 全栈工程（Go api/ingest/notify、SvelteKit 值班端、Nginx、Compose、种子）,starter/ + starter/v332,B5-06 delivery agent (Silverpine),2026-12-28,原创代码,原创授权,yes,yes,依赖许可见 SBOM
+A10,v3.4.0 故障叠加层（6 类故障与待修复代码）,starter/v340; starter/deploy/nginx/nginx.v340.conf.template; broken/,B5-06 delivery agent (Silverpine),2026-12-28,原创代码,原创授权,yes,yes,
+A11,参考解 gold（迁移锁/可信边界/版本缓存/写后 ack/边缘配置）,gold/,B5-06 delivery agent (Silverpine),2026-12-28,原创代码,原创授权,yes,yes,
+A12,独立 verifier（HTTP/DB/容器/SSE/浏览器/压测/变体驱动）,verifier/,B5-06 delivery agent (Silverpine),2026-12-28,原创代码,原创授权,yes,yes,不含真实外部服务调用
+A13,9 类坏修法变体与 2 套等价正确实现,verifier/variants/,B5-06 delivery agent (Silverpine),2026-12-28,原创代码,原创授权,yes,yes,
+A14,证据日志与浏览器截图（真实实测产物）,evidence/,verifier 运行产生,2026-12-28,自动生成,原创授权,yes,yes,随仓库复跑可再生成
+A15,第三方开源依赖许可原文与 SBOM,rights/licenses/; rights/sbom.json,各开源项目作者,随依赖版本,各项目仓库/包,各依其许可证（MIT/ISC/BSD-3-Clause/Apache-2.0/PostgreSQL/BSD-2-Clause）,按各许可证条款,按各许可证条款,许可原文随副本收录；不改变原许可
+A16,容器基础镜像（postgres:16-alpine/redis:7.2-alpine/nats:2.11-alpine/nginx:1.27-alpine/golang:1.24-alpine/node:22-alpine/alpine:3.20）,starter/compose.yml; starter/deploy/Dockerfile.*,各上游项目,随镜像标签,官方镜像,见 rights/licenses/base-images.md,按各许可证条款,按各许可证条款,不打包再分发镜像；运行时按标签拉取

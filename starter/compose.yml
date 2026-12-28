@@ -1,0 +1,166 @@
+name: ${XUNLU_PROJECT:-xunlu}
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: xunlu
+      POSTGRES_DB: xunlu
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h postgres -U xunlu -d xunlu"]
+      interval: 3s
+      timeout: 3s
+      retries: 140
+      start_period: 3s
+    restart: unless-stopped
+  redis:
+    image: redis:7.2-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+  nats:
+    image: nats:2.11-alpine
+    command: ["-js", "-sd", "/data", "--http_port", "8222"]
+    ports:
+      - "${XUNLU_NATS_PORT:-14222}:4222"
+    volumes:
+      - natsdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://nats:8222/healthz || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+  api-a:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.go
+      args:
+        PROFILE: "${XUNLU_PROFILE:-v332}"
+        COMPONENT: api
+    image: "xunlu-api:${XUNLU_PROFILE:-v332}"
+    environment: &api_env
+      APP_VERSION: "${XUNLU_PROFILE:-v332}"
+      PUBLIC_ORIGIN: "http://xunlu.lvh.me:${XUNLU_EDGE_PORT:-8080}"
+      DATABASE_URL: "postgres://xunlu@postgres:5432/xunlu?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+      NATS_URL: "nats://nats:4222"
+      SESSION_SECRET: "xunlu-synthetic-session-key"
+      TRUSTED_PROXY_HOST: "edge"
+    ports:
+      - "${XUNLU_API_A_PORT:-18081}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://api-a:8080/readyz || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 75
+      start_period: 5s
+    restart: unless-stopped
+  api-b:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.go
+      args:
+        PROFILE: "${XUNLU_PROFILE:-v332}"
+        COMPONENT: api
+    image: "xunlu-api:${XUNLU_PROFILE:-v332}"
+    environment: *api_env
+    ports:
+      - "${XUNLU_API_B_PORT:-18082}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://api-b:8080/readyz || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 75
+      start_period: 5s
+    restart: unless-stopped
+  ingest:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.go
+      args:
+        PROFILE: "${XUNLU_PROFILE:-v332}"
+        COMPONENT: ingest
+    image: "xunlu-ingest:${XUNLU_PROFILE:-v332}"
+    environment:
+      DATABASE_URL: "postgres://xunlu@postgres:5432/xunlu?sslmode=disable"
+      NATS_URL: "nats://nats:4222"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    restart: unless-stopped
+  notify:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.go
+      args:
+        PROFILE: "${XUNLU_PROFILE:-v332}"
+        COMPONENT: notify
+    image: "xunlu-notify:${XUNLU_PROFILE:-v332}"
+    environment:
+      DATABASE_URL: "postgres://xunlu@postgres:5432/xunlu?sslmode=disable"
+      NATS_URL: "nats://nats:4222"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    restart: unless-stopped
+  edge:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.edge
+      args:
+        PROFILE: "${XUNLU_PROFILE:-v332}"
+    image: "xunlu-edge:${XUNLU_PROFILE:-v332}"
+    volumes:
+      - ./.runtime:/etc/nginx/xunlu:ro
+    ports:
+      - "${XUNLU_EDGE_PORT:-8080}:80"
+    depends_on:
+      api-a:
+        condition: service_healthy
+      api-b:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://edge/ || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+  sim:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.sim
+    image: "xunlu-sim:local"
+    command: ["hold"]
+    depends_on:
+      nats:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pgdata:
+  natsdata:

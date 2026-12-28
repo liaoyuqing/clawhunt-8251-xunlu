@@ -1,0 +1,11 @@
+{
+  "id": "m7",
+  "kind": "mutant",
+  "title": "删旧列（acked_by/acked_at）迁移",
+  "expect": "fail",
+  "start": "cold-up-upgrade",
+  "suite": "rollback",
+  "expected_fail": [
+    "rollback-ack-ok"
+  ]
+}

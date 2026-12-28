@@ -1,0 +1,7 @@
+.runtime
+web/node_modules
+web/.svelte-kit
+web/build
+**/__pycache__
+*.pyc
+tools/sim/bin

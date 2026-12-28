@@ -1,0 +1,16 @@
+== xunlu pack-check ==
+required-files: 57 checked, 0 missing
+starter-migrate-unlocked: OK
+starter-origin-untrusted-boundary: OK
+starter-cache-legacy-key: OK
+starter-notify-ack-first: OK
+starter-nginx-static-buffered: OK
+gold-has-lock: OK
+gold-has-trust-boundary: OK
+gold-has-versioned-cache: OK
+gold-notify-write-then-ack: OK
+gold-nginx-resolver-unbuffered: OK
+rubric-items: 76 (unique 76)
+variants: mutants=9 equivalents=2
+files: total=269 go=41 python=11
+PACK_OK
