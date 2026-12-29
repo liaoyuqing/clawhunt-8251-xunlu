@@ -9,7 +9,7 @@ cold-up:
 	$(PY) starter/scripts/release.py cold-up
 
 baseline-smoke:
-	$(PY) verifier/smoke.py --base-url http://xunlu.lvh.me:$${XUNLU_EDGE_PORT:-8080}
+	$(PY) verifier/smoke.py
 
 upgrade:
 	$(PY) starter/scripts/release.py upgrade

@@ -33,4 +33,4 @@ logs:
 	docker compose --env-file .runtime/profile.env -f compose.yml logs --tail=80
 
 baseline-smoke:
-	$(PY) ../verifier/smoke.py --base-url http://xunlu.lvh.me:$${XUNLU_EDGE_PORT:-8080}
+	$(PY) ../verifier/smoke.py
