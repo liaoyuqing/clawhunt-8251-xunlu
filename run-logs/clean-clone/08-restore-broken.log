@@ -1,0 +1,4 @@
+﻿python starter/scripts/release.py restore-broken
+restore-broken: files copied into starter/
+note: rebuild with 'make upgrade' (or 'make cold-up' for the baseline)
+

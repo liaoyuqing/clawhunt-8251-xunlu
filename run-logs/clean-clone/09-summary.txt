@@ -1,0 +1,12 @@
+﻿clone EXIT=0
+note=verify suite rollout performs apply-gold->upgrade itself; do not run make upgrade before make verify
+01-pack-check-broken EXIT=0
+02-rights-gate EXIT=0
+03-cold-up EXIT=0
+05-apply-gold EXIT=0
+07-verify-all EXIT=0
+07b-baseline-smoke EXIT=0
+08-restore-broken EXIT=0
+09-pack-check-after EXIT=0
+10-down EXIT=0
+head=b6d7b44 tracked_files=1446 worktree_dirty_after_tests=8 dirty_sample= M evidence/01-pack.txt;  M evidence/03-load.json;  M evidence/03-results.json;  M evidence/ac-states.log;  M evidence/browser/browser-acked.png;  M evidence/browser/browser-dashboard.png;  M evidence/browser/browser-offline.png;  M evidence/browser/browser-recovered.png

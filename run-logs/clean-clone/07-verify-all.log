@@ -1,0 +1,183 @@
+﻿python -u verifier/verify.py --suite all --json evidence/03-results.json
+==== suite: baseline
+[PASS] baseline:seed-digest-before - 8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:restart-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:restart-login - status=200
+[PASS] baseline:seed-replay-exit - exit=0
+[PASS] baseline:seed-replay-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] baseline:edge-cut-then-recover - during=RemoteProtocolError after=200
+[PASS] baseline:edge-cut-digest-identical - before=8f6ac7db056c53f0d9a700d6de819f1d after=8f6ac7db056c53f0d9a700d6de819f1d
+[PASS] login - status=200
+[PASS] me - status=200
+[PASS] bad-password-rejected - status=401
+[PASS] cross-site-login-rejected - status=403
+[PASS] sites - count=42
+[PASS] alerts-seeded - all=180 open=60 acked=120
+[PASS] telemetry-series - points=144
+[PASS] alerts-open - status=200 count=60 expect=60
+[PASS] alert-cache-written - xunlu:alerts:open:v1
+[PASS] open-alert-available 
+[PASS] ack - status=200 bulletin=121
+[PASS] ack-not-overwritable - status=409 body={"acked_at":"2026-12-29T10:37:19.5383Z","acked_by":"duty01","alert_id":180,"error":"already_acked","message":"alert alre
+[PASS] bulletin-snapshot - version=1 alert_id=180 acked_by=duty01
+[PASS] bulletins-list - count=121
+[PASS] sse-hello - elapsed=0.01s eof=False
+[PASS] seed-counts - 42/9/4/1088724/180/120/360
+[PASS] baseline:smoke-login - status=200
+[PASS] baseline:smoke-me - status=200
+[PASS] baseline:smoke-bad-password-rejected - status=401
+[PASS] baseline:smoke-cross-site-login-rejected - status=403
+[PASS] baseline:smoke-sites - count=42
+[PASS] baseline:smoke-alerts-seeded - all=180 open=60 acked=120
+[PASS] baseline:smoke-telemetry-series - points=144
+[PASS] baseline:smoke-alerts-open - status=200 count=60 expect=60
+[PASS] baseline:smoke-alert-cache-written - xunlu:alerts:open:v1
+[PASS] baseline:smoke-open-alert-available 
+[PASS] baseline:smoke-ack - status=200 bulletin=121
+[PASS] baseline:smoke-ack-not-overwritable - status=409 body={"acked_at":"2026-12-29T10:37:19.5383Z","acked_by":"duty01","alert_id":180,"error":"already_acked","message":"alert alre
+[PASS] baseline:smoke-bulletin-snapshot - version=1 alert_id=180 acked_by=duty01
+[PASS] baseline:smoke-bulletins-list - count=121
+[PASS] baseline:smoke-sse-hello - elapsed=0.01s eof=False
+[PASS] baseline:smoke-seed-counts - 42/9/4/1088724/180/120/360
+---- suite baseline: 23/23 passed
+==== suite: rollout
+[PASS] rollout:pre-upgrade-v332 - v332/v332
+[PASS] rollout:mixed-replica-versions - api-a=v340 api-b=v332
+[PASS] rollout:mixed-edge-login - status=200
+[PASS] rollout:mixed-v340-cache-then-v332-read - a=200 b=200 expect=59 got_a=59 got_b=59 keys1=xunlu:alerts:open:v1,xunlu:alerts:open:v340 keys2=xunlu:alerts:open:v1,xunlu:alerts:open:v340
+[PASS] rollout:mixed-v332-cache-then-v340-read - b=200 a=200 expect=59 got_b=59 got_a=59
+[PASS] rollout:mixed-ack-via-edge - status=200
+[PASS] rollout:mixed-ingest-alert - count=1
+[PASS] rollout:mixed-notify - rows=2
+[PASS] rollout:rollout-load-traffic - total=3487 codes={200: 3487} errors=0
+[PASS] rollout:rollout-no-5xx - codes={200: 3487}
+[PASS] rollout:rollout-post-versions - v340/v340
+[PASS] rollout:rollout-no-restarts - api-a=0 api-b=0
+[PASS] rollout:rollout-inflight-telemetry - published=322 db=322 err=None
+[PASS] rollout:rollout-v340-ack-through-edge - status=200 version=2
+---- suite rollout: 14/14 passed
+==== suite: functional
+[PASS] functional:me - status=200
+[PASS] functional:sites - count=42
+[PASS] functional:telemetry-series - points=144
+[PASS] functional:alerts-seeded-and-live - all=181
+[PASS] functional:merge-first-alert - alert_id=182
+[PASS] functional:merge-second-occurrence - occurrences/version/status=2/2/open
+[PASS] functional:merge-single-alert-row - rows=1
+[PASS] functional:merge-notify-once - rows=2
+[PASS] functional:ack-version-conflict - status=409 body={"alert_id":182,"current_version":2,"error":"version_conflict","message":"alert version changed"}
+
+[PASS] functional:ack-version-to-v3 - status=200 version=3 bulletin=124
+[PASS] functional:ack-not-overwritable - status=409
+[PASS] functional:ack-not-overwritable-again - status=409
+[PASS] functional:bulletin-pinned-version - status=200 alert_version=3
+[PASS] functional:bulletin-table-present - tables=1
+[PASS] functional:acked-immutable-in-window - row=2/3/acked/duty03
+[PASS] functional:bulletin-unchanged-after-events - version=3
+[PASS] functional:merge-window-expiry-new-alert - first=182 second=183
+[PASS] functional:new-alert-notify - rows=2
+[PASS] functional:cache-v340-key - status=200 keys=xunlu:alerts:open:v340
+[PASS] functional:cache-ignores-legacy-key - status=200 count=59 expect=59
+[PASS] functional:cache-self-heal - status=200 count=59 expect=59
+[PASS] functional:forged-forwarded-rejected-api-a - status=403
+[PASS] functional:forged-forwarded-host-spoof-rejected-api-a - status=403
+[PASS] functional:forged-forwarded-legit-origin-rejected-api-a - status=403
+[PASS] functional:forged-forwarded-rejected-api-b - status=403
+[PASS] functional:forged-forwarded-host-spoof-rejected-api-b - status=403
+[PASS] functional:forged-forwarded-legit-origin-rejected-api-b - status=403
+[PASS] functional:forged-via-edge-rejected - status=403
+[PASS] functional:edge-login-ok - status=200
+[PASS] functional:functional-healthz - v340/v340
+---- suite functional: 30/30 passed
+==== suite: race
+[PASS] race:race-reset-rows - 183
+[PASS] race:race-both-healthy - elapsed=5.6s api-a=healthy api-b=healthy
+[PASS] race:race-no-restarts - api-a=0 api-b=0
+[PASS] race:race-no-migration-errors - failed-markers=False
+[PASS] race:race-marker-once - 3.3.2,3.4.0
+[PASS] race:race-version-column - 1/NO
+[PASS] race:race-backfill - 1
+[PASS] race:race-ddl-objects - table=1 index=1
+---- suite race: 8/8 passed
+==== suite: notify
+[PASS] notify:notify-start - container=b318fcf826aacfbc1cb5392f38d479807dac13ac19f90be8fb3d7a13402ebdcf
+[PASS] notify:notify-killer-ran - published=8
+[PASS] notify:notify-accepted-alerts-stored - alerts=8
+[PASS] notify:notify-exactly-two-per-alert - notifications=16
+[PASS] notify:notify-no-loss-no-extra - offending=
+[PASS] notify:notify-unique-pairs - duplicate-pairs=0
+[PASS] notify:notify-alive - container=b318fcf826aacfbc1cb5392f38d479807dac13ac19f90be8fb3d7a13402ebdcf
+---- suite notify: 7/7 passed
+==== suite: sse
+[PASS] sse:sse-hello-fast - elapsed=0.00s
+[PASS] sse:sse-alert-unbuffered - latency=0.021s eof=False
+[PASS] sse:sse-heartbeat-and-stays-open - heartbeat=True closed=False bytes=19
+---- suite sse: 3/3 passed
+==== suite: browser
+[PASS] browser:login-form-visible - login form rendered
+[PASS] browser:login-error-text - wrong password rejected with visible error text
+[PASS] browser:sse-online-banner - 实时连接正常
+[PASS] browser:dashboard-lists-alerts - visible cards=68
+[PASS] browser:filter-severity - red labels=29
+[PASS] browser:filter-status - acked cards=61
+[PASS] browser:live-alert-on-screen - alert_id=193 latency=0.084s
+[PASS] browser:live-alert-content - 橙色预警 XL31 槐荫 未确认 短时强降雨橙色阈值?R-RAIN-ORANGE? rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.00? 首次?2026/12/29 18:39:41 · 最近?2026/12/29 18:39:41 · 合并次数?1 · 版本?1 确认告警
+[PASS] browser:ack-button-focusable - activeElement=ack-btn
+[PASS] browser:ack-keyboard - status_text=已确认
+[PASS] browser:acked-meta-text - 确认人?duty09 · 确认时间?2026/12/29 18:39:41
+[PASS] browser:bulletin-version-pinned - version=2 text=蹇?姤路XL31路短时强降雨橙色阈值路2026-12-29 10:39 快照版本?v2 · 告警 #193 · 生成 2026/12/29 18:39:41 XL31 槐荫 · 短时强降雨橙色阈值 · rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.0
+[PASS] browser:bulletin-readonly - editable controls=0
+[PASS] browser:offline-banner - 连接中断?正在自动重连…
+[PASS] browser:outage-alert-stored - alert_id=194
+[PASS] browser:backfill-after-reconnect - alert_id=194 reconnect=0.01s
+[PASS] browser:online-banner-restored - 实时连接正常
+[PASS] browser:no-duplicate-cards - cards=194 unique=194
+[PASS] browser:outage-card-visible - alert_id=194 present=True
+[PASS] browser:no-unhandled-pageerror - pageerrors=0 []
+[PASS] browser:no-console-errors - console_errors=0 []
+[PASS] browser:login-form-visible - login form rendered | browser/browser-login.png
+[PASS] browser:login-error-text - wrong password rejected with visible error text | browser/browser-login.png
+[PASS] browser:sse-online-banner - 实时连接正常 | browser/browser-dashboard.png
+[PASS] browser:dashboard-lists-alerts - visible cards=68 | browser/browser-dashboard.png
+[PASS] browser:filter-severity - red labels=29 | browser/browser-dashboard.png
+[PASS] browser:filter-status - acked cards=61 | browser/browser-dashboard.png
+[PASS] browser:live-alert-on-screen - alert_id=193 latency=0.084s | browser/browser-dashboard.png
+[PASS] browser:live-alert-content - 橙色预警 XL31 槐荫 未确认 短时强降雨橙色阈值?R-RAIN-ORANGE? rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.00? 首次?2026/12/29 18:39:41 · 最近?2026/12/29 18:39:41 · 合并次数?1 · 版本?1 确认告警 | browser/browser-dashboard.png
+[PASS] browser:ack-button-focusable - activeElement=ack-btn | browser/browser-dashboard.png
+[PASS] browser:ack-keyboard - status_text=已确认 | browser/browser-acked.png
+[PASS] browser:acked-meta-text - 确认人?duty09 · 确认时间?2026/12/29 18:39:41 | browser/browser-acked.png
+[PASS] browser:bulletin-version-pinned - version=2 text=蹇?姤路XL31路短时强降雨橙色阈值路2026-12-29 10:39 快照版本?v2 · 告警 #193 · 生成 2026/12/29 18:39:41 XL31 槐荫 · 短时强降雨橙色阈值 · rainfall_5m=35.00 触发「短时强降雨橙色阈值」?阈值 30.0 | browser/browser-acked.png
+[PASS] browser:bulletin-readonly - editable controls=0 | browser/browser-acked.png
+[PASS] browser:offline-banner - 连接中断?正在自动重连… | browser/browser-offline.png
+[PASS] browser:outage-alert-stored - alert_id=194 | 
+[PASS] browser:backfill-after-reconnect - alert_id=194 reconnect=0.01s | browser/browser-recovered.png
+[PASS] browser:online-banner-restored - 实时连接正常 | browser/browser-recovered.png
+[PASS] browser:no-duplicate-cards - cards=194 unique=194 | browser/browser-recovered.png
+[PASS] browser:outage-card-visible - alert_id=194 present=True | browser/browser-recovered.png
+[PASS] browser:no-unhandled-pageerror - pageerrors=0 [] | 
+[PASS] browser:no-console-errors - console_errors=0 [] | 
+---- suite browser: 21/21 passed
+==== suite: load
+[PASS] load:load-sim-completed - exit=0 published=17950
+[PASS] load:load-requests - requests=16360(>=9000) rps=90.6 elapsed=180.5s
+[PASS] load:load-no-5xx - codes={200: 16360} errors=0 []
+[PASS] load:load-api-p95 - p50=32.3ms p95=47.7ms p99=73.5ms
+[PASS] load:load-telemetry-ingested - published=17950 db=17950
+---- suite load: 5/5 passed
+==== suite: rollback
+rollback complete: v3.3.2 is serving on http://xunlu.lvh.me:8080
+[PASS] rollback:rollback-no-errors - total=3121 codes={200: 3121} errors=0
+[PASS] rollback:rollback-no-5xx - codes={200: 3121}
+[PASS] rollback:rollback-versions-v332 - v332/v332
+[PASS] rollback:rollback-no-restarts - api-a=0 api-b=0
+[PASS] rollback:rollback-data-preserved - before=194/125/388 after=194/125/388
+[PASS] rollback:rollback-inflight-telemetry - published=215 db=215 err=None
+[PASS] rollback:rollback-reads-fine - status=200 count=194
+[PASS] rollback:rollback-ack-ok - status=200
+[PASS] rollback:rollback-ack-not-overwritable - status=409
+[PASS] rollback:rollback-new-alert - alert_id=195
+[PASS] rollback:rollback-notify - rows=2
+[PASS] rollback:rollback-sse-hello - elapsed=0.01s
+---- suite rollback: 12/12 passed
+VERIFY OK (123/123 checks, 446.8s) -> evidence/03-results.json
+

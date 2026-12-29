@@ -1,0 +1,4 @@
+﻿python starter/scripts/release.py apply-gold
+apply-gold: files copied into starter/
+note: rebuild with 'make upgrade' (or 'make cold-up' for the baseline)
+

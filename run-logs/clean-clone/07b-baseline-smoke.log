@@ -1,0 +1,19 @@
+﻿python verifier/smoke.py
+[PASS] login - status=200
+[PASS] me - status=200
+[PASS] bad-password-rejected - status=401
+[PASS] cross-site-login-rejected - status=403
+[PASS] sites - count=42
+[PASS] alerts-seeded - all=195 open=69 acked=126
+[PASS] telemetry-series - points=144
+[PASS] alerts-open - status=200 count=69 expect=69
+[PASS] alert-cache-written - xunlu:alerts:open:v1
+[PASS] open-alert-available 
+[PASS] ack - status=200 bulletin=127
+[PASS] ack-not-overwritable - status=409 body={"acked_at":"2026-12-29T10:43:50.070419Z","acked_by":"duty01","alert_id":195,"error":"already_acked","message":"alert al
+[PASS] bulletin-snapshot - version=1 alert_id=195 acked_by=duty01
+[PASS] bulletins-list - count=127
+[PASS] sse-hello - elapsed=0.00s eof=False
+[PASS] seed-counts - 42/9/4/1088724/180/120/360
+BASELINE_SMOKE OK (16/16)
+

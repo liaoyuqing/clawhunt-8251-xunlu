@@ -1,0 +1,3 @@
+﻿python starter/scripts/release.py cold-up
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:8080
+

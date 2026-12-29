@@ -12,5 +12,5 @@ gold-notify-write-then-ack: OK
 gold-nginx-resolver-unbuffered: OK
 rubric-items: 76 (unique 76)
 variants: mutants=9 equivalents=2
-files: total=279 go=41 python=11
+files: total=291 go=41 python=11
 PACK_OK
