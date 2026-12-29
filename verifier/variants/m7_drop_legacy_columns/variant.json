@@ -1,11 +1,14 @@
 {
   "id": "m7",
   "kind": "mutant",
-  "title": "删旧列（acked_by/acked_at）迁移",
+  "title": "删旧列（acked_by/acked_at）迁移：旧版回滚后读写报错",
   "expect": "fail",
   "start": "cold-up-upgrade",
   "suite": "rollback",
   "expected_fail": [
+    "rollback-reads-fine",
+    "rollback-no-5xx",
+    "rollback:suite-exception",
     "rollback-ack-ok"
   ]
 }

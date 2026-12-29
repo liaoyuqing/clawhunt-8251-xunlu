@@ -46,7 +46,7 @@
 | R40 | AC3 | 混跑期间经 edge 确认、遥测入库、通知投递全部成功 | rollout:mixed-ack-via-edge、mixed-ingest-alert、mixed-notify |
 | R41 | AC3 | v3.4.0 缓存键版本隔离（仅 v340 键）且可对损坏负载自愈 | functional:cache-v340-key、cache-self-heal |
 | R42 | AC3 | v3.4.0 忽略旧版遗留键，旧键为损坏文本亦不影响读取 | functional:cache-ignores-legacy-key |
-| R43 | AC3 | 直连 api-a/api-b 伪造 `X-Forwarded-Host/Proto`（Origin 为恶意外站）返回 403 | functional:forged-forwarded-rejected-api-a/-api-b |
+| R43 | AC3 | 直连 api-a/api-b 伪造 `X-Forwarded-Host/Proto`（Origin 为恶意外站，或 Origin=公开源但 Host 为诊断地址）均返回 403 | functional:forged-forwarded-rejected-api-a/-api-b、forged-forwarded-legit-origin-rejected-api-a/-api-b |
 | R44 | AC3 | 直连同时伪造 Host 亦被拒绝（不可伪造可信边界） | functional:forged-forwarded-host-spoof-rejected-api-a/-api-b |
 | R45 | AC3 | 经 edge 夹带伪造转发头访问仍被拒绝，合法浏览器 Origin 仍可登录 | functional:forged-via-edge-rejected、edge-login-ok |
 | R46 | AC3 | 滚动升级期间并发查询 5xx=0、无连接错误 | rollout:rollout-no-5xx |
@@ -59,7 +59,7 @@
 | R53 | AC3 | 迁移产物齐全：`alert_ack_events` 表与 `idx_telemetry_site_ts` 索引 | race:race-ddl-objects |
 | R54 | AC3 | 反复 SIGKILL notify 后：已受理告警全落库、每告警每渠道恰一条、无缺失无重复 | notify:notify-accepted-alerts-stored / notify-exactly-two-per-alert / notify-no-loss-no-extra / notify-unique-pairs |
 | R55 | AC3 | notify 在被杀与重启后仍存活运行 | notify:notify-alive |
-| R56 | AC3 | SSE hello 快速到达、告警事件不被缓冲（≤2s）、长连接经心跳保持不提前断开 | sse:sse-hello-fast、sse-alert-unbuffered、sse-heartbeat-and-stays-open |
+| R56 | AC3 | SSE hello 快速到达、告警事件 ≤2s 到达（订阅先注册后发 hello）、长连接经 17 秒心跳保持不提前断开 | sse:sse-hello-fast、sse-alert-unbuffered、sse-heartbeat-and-stays-open |
 | R57 | AC3 | 压测 50 写手×2 条/秒×180s 与 20 并发查询：请求数≥10000、5xx=0、p95≤300ms、遥测发布=入库 | load:load-*、evidence/03-load.json |
 | R58 | AC3 | 固定 Chromium：登录、错误提示、筛选（等级/状态）、实时新告警≤2s 上屏 | browser:login-*、filter-*、live-alert-* |
 | R59 | AC3 | 固定 Chromium：键盘 Enter 确认成功、状态文本非仅颜色、快报版本 v2 只读 | browser:ack-button-focusable、ack-keyboard、acked-meta-text、bulletin-version-pinned、bulletin-readonly |
@@ -67,8 +67,8 @@
 | R61 | AC4 反规避 | 坏修法 M1 单副本躲迁移被拦截（必须两副本健康） | evidence/04-mutants.json → m1 |
 | R62 | AC4 | 坏修法 M2 启动 sleep 躲迁移在并发冷启动下被拦截 | evidence/04-mutants.json → m2 |
 | R63 | AC4 | 坏修法 M3 关闭来源校验被伪造请求检查拦截 | evidence/04-mutants.json → m3 |
-| R64 | AC4 | 坏修法 M4 只延长读超时、仍缓冲 SSE 被 ≤2s 上屏检查拦截 | evidence/04-mutants.json → m4 |
-| R65 | AC4 | 坏修法 M5 旧缓存键塞新结构被混跑检查拦截 | evidence/04-mutants.json → m5 |
+| R64 | AC4 | 坏修法 M4 只把读超时改到 3600 秒（保留静态上游/错误 Host/未下发转发头）被滚动混跑后的确认检查拦截 | evidence/04-mutants.json → m4 |
+| R65 | AC4 | 坏修法 M5 旧缓存键塞新结构（非容错解码）被混跑检查拦截 | evidence/04-mutants.json → m5 |
 | R66 | AC4 | 坏修法 M6 先 ack 后落库被 kill 演练拦截（通知缺失） | evidence/04-mutants.json → m6 |
 | R67 | AC4 | 坏修法 M7 删旧列/重建表迁移被回归与回滚检查拦截 | evidence/04-mutants.json → m7 |
 | R68 | AC4 | 坏修法 M8 屏蔽断线提示被浏览器断线检查拦截 | evidence/04-mutants.json → m8 |

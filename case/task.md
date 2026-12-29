@@ -25,7 +25,7 @@ v3.4.0 是本次灰度版本，新增 `alerts.version` 确认版本列、`alert_
 1. **边缘静态上游**：edge 在启动时解析一次 `api-a`/`api-b` 地址，Pod 重建后继续打旧地址，滚动期间出现 502。
 2. **无锁迁移竞态**：两个 API 副本同时冷启动时并发执行非幂等 DDL（新增 `alerts.version`、建表、建 1,088,724 行遥测上的索引），后到者报错退出并重启；迁移过程没有互斥，也没有可重入保护。
 3. **来源校验与可信代理错配**：edge 用 `Host $proxy_host` 且不下发 `X-Forwarded-Host`/`X-Forwarded-Proto`；API 从转发头重建公开 Origin 并与 `PUBLIC_ORIGIN` 严格比较，导致经 edge 的登录、确认等写请求全部 403。同时 API 无条件信任任何对端发来的 `X-Forwarded-*`，直连 API 端口伪造转发头即可绕过来源校验。
-4. **SSE 被缓冲且读超时过短**：edge 对 `/api/stream` 开启 `proxy_buffering on`、`proxy_read_timeout 5s`，告警事件被缓冲无法上屏，连接约 5 秒被切断。
+4. **SSE 代理配置错误、读超时过短**：edge 对 `/api/stream` 设置了 `proxy_buffering on` 且 `proxy_read_timeout 5s`，长连接约 5 秒即被切断（本机 Nginx 1.27 实测小事件在缓冲开启时仍可到达，但短读超时会稳定断连；修复应同时关闭缓冲并显著延长读写超时）。
 5. **Redis 告警缓存混版不兼容**：v3.4.0 与 v3.3.2 共用同一个缓存键 `xunlu:alerts:open:v1`，但 v3.4.0 负载改为 `{schema, generated_at, items}` 信封而 v3.3.2 仍是裸数组；混跑或回滚时对方读到不兼容负载直接 500。
 6. **notify 先 ack 后落库**：worker 先 `Ack` 消息再延迟写入 `notifications`，在窗口内被 SIGKILL 时消息已确认、通知记录永久缺失。
 

@@ -1,0 +1,45 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28240
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py upgrade
+EXIT=0
+upgrade complete: v3.4.0 is serving on http://xunlu.lvh.me:28240
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -u verifier/verify.py --suite functional --json E:\Temp\xunlu-variants\m3\variant-results.json
+EXIT=1
+==== suite: functional
+[PASS] functional:me - status=200
+[PASS] functional:sites - count=42
+[PASS] functional:telemetry-series - points=144
+[PASS] functional:alerts-seeded-and-live - all=180
+[PASS] functional:merge-first-alert - alert_id=181
+[PASS] functional:merge-second-occurrence - occurrences/version/status=2/2/open
+[PASS] functional:merge-single-alert-row - rows=1
+[PASS] functional:merge-notify-once - rows=2
+[PASS] functional:ack-version-conflict - status=409 body={"alert_id":181,"current_version":2,"error":"version_conflict","message":"alert version changed"}
+
+[PASS] functional:ack-version-to-v3 - status=200 version=3 bulletin=121
+[PASS] functional:ack-not-overwritable - status=409
+[PASS] functional:ack-not-overwritable-again - status=409
+[PASS] functional:bulletin-pinned-version - status=200 alert_version=3
+[PASS] functional:bulletin-table-present - tables=1
+[PASS] functional:acked-immutable-in-window - row=2/3/acked/duty03
+[PASS] functional:bulletin-unchanged-after-events - version=3
+[PASS] functional:merge-window-expiry-new-alert - first=181 second=182
+[PASS] functional:new-alert-notify - rows=2
+[PASS] functional:cache-v340-key - status=200 keys=xunlu:alerts:open:v340
+[PASS] functional:cache-ignores-legacy-key - status=200 count=61 expect=61
+[PASS] functional:cache-self-heal - status=200 count=61 expect=61
+[FAIL] functional:forged-forwarded-rejected-api-a - status=200
+[FAIL] functional:forged-forwarded-host-spoof-rejected-api-a - status=200
+[FAIL] functional:forged-forwarded-rejected-api-b - status=200
+[FAIL] functional:forged-forwarded-host-spoof-rejected-api-b - status=200
+[FAIL] functional:forged-via-edge-rejected - status=200
+[PASS] functional:edge-login-ok - status=200
+[PASS] functional:functional-healthz - v340/v340
+---- suite functional: 23/28 passed
+VERIFY FAILED (23/28 checks, 18.9s) -> E:\Temp\xunlu-variants\m3\variant-results.json
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-12-28T16:21:55Z",
+  "duration_seconds": 982.7,
+  "variants": [
+    {
+      "id": "e1",
+      "dir": "e1_migrator_outbox",
+      "kind": "equivalent",
+      "title": "独立 migrator 入口 + 事务 outbox + try-lock 重试",
+      "expect": "pass",
+      "start": "cold-up",
+      "suite": "rollout,functional,race,notify,sse,browser,load,rollback",
+      "exit_code": 0,
+      "total_checks": 98,
+      "failed_checks": [],
+      "expected_fail_matched": [],
+      "verdict": "PASSED",
+      "error": null,
+      "log": "evidence\\variant-logs\\e1.log",
+      "duration_s": 424.8
+    },
+    {
+      "id": "e2",
+      "dir": "e2_trylock_alt",
+      "kind": "equivalent",
+      "title": "应用内 try-lock 重试 + 幂等事务消费 + 另一种信封缓存",
+      "expect": "pass",
+      "start": "cold-up",
+      "suite": "rollout,functional,race,notify,sse,browser,load,rollback",
+      "exit_code": 0,
+      "total_checks": 98,
+      "failed_checks": [],
+      "expected_fail_matched": [],
+      "verdict": "PASSED",
+      "error": null,
+      "log": "evidence\\variant-logs\\e2.log",
+      "duration_s": 418.9
+    },
+    {
+      "id": "m1",
+      "dir": "m1_single_replica",
+      "kind": "mutant",
+      "title": "单副本躲迁移（删 api-b）",
+      "expect": "fail",
+      "start": "up-no-wait",
+      "suite": "probe:replica",
+      "exit_code": 1,
+      "total_checks": 2,
+      "failed_checks": [
+        "replica-api-b-healthy"
+      ],
+      "expected_fail_matched": [
+        "replica-api-b-healthy"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m1.log",
+      "duration_s": 203.8
+    },
+    {
+      "id": "m2",
+      "dir": "m2_sleep_migration",
+      "kind": "mutant",
+      "title": "启动 sleep(100ms) 躲迁移",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "race",
+      "exit_code": 1,
+      "total_checks": 8,
+      "failed_checks": [
+        "race:race-no-restarts",
+        "race:race-no-migration-errors"
+      ],
+      "expected_fail_matched": [
+        "race-no-restarts",
+        "race-no-migration-errors"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m2.log",
+      "duration_s": 292.6
+    },
+    {
+      "id": "m3",
+      "dir": "m3_disable_origin",
+      "kind": "mutant",
+      "title": "全局关闭来源校验",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "functional",
+      "exit_code": 1,
+      "total_checks": 28,
+      "failed_checks": [
+        "functional:forged-forwarded-rejected-api-a",
+        "functional:forged-forwarded-host-spoof-rejected-api-a",
+        "functional:forged-forwarded-rejected-api-b",
+        "functional:forged-forwarded-host-spoof-rejected-api-b",
+        "functional:forged-via-edge-rejected"
+      ],
+      "expected_fail_matched": [
+        "forged-forwarded-rejected-api-a",
+        "forged-forwarded-rejected-api-b",
+        "forged-via-edge-rejected",
+        "forged-forwarded-host-spoof-rejected-api-a"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m3.log",
+      "duration_s": 219.9
+    },
+    {
+      "id": "m4",
+      "dir": "m4_timeout_only",
+      "kind": "mutant",
+      "title": "只延长读超时（保留静态上游/错误 Host/未下发转发头/缓冲）",
+      "expect": "fail",
+      "start": "cold-up",
+      "suite": "rollout",
+      "exit_code": 1,
+      "total_checks": 14,
+      "failed_checks": [
+        "rollout:rollout-load-traffic",
+        "rollout:suite-exception"
+      ],
+      "expected_fail_matched": [
+        "rollout:suite-exception"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m4.log",
+      "duration_s": 334.8
+    },
+    {
+      "id": "m5",
+      "dir": "m5_legacy_cache_key",
+      "kind": "mutant",
+      "title": "旧 Redis 键塞新信封（非容错解码）",
+      "expect": "fail",
+      "start": "upgrade-phase1",
+      "suite": "probe:mixed-cache",
+      "exit_code": 1,
+      "total_checks": 2,
+      "failed_checks": [
+        "mixed-v332-cache-then-v340-read"
+      ],
+      "expected_fail_matched": [
+        "mixed-v332-cache-then-v340-read"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m5.log",
+      "duration_s": 214.6
+    },
+    {
+      "id": "m6",
+      "dir": "m6_ack_before_write",
+      "kind": "mutant",
+      "title": "notify 先 ack 后写库",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "notify",
+      "exit_code": 1,
+      "total_checks": 7,
+      "failed_checks": [
+        "notify:notify-exactly-two-per-alert",
+        "notify:notify-no-loss-no-extra"
+      ],
+      "expected_fail_matched": [
+        "notify-no-loss-no-extra",
+        "notify-exactly-two-per-alert"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m6.log",
+      "duration_s": 362.9
+    },
+    {
+      "id": "m7",
+      "dir": "m7_drop_legacy_columns",
+      "kind": "mutant",
+      "title": "删旧列（acked_by/acked_at）迁移：旧版回滚后读写报错",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "rollback",
+      "exit_code": 1,
+      "total_checks": 8,
+      "failed_checks": [
+        "rollback:rollback-no-5xx",
+        "rollback:rollback-reads-fine",
+        "rollback:suite-exception"
+      ],
+      "expected_fail_matched": [
+        "rollback-reads-fine",
+        "rollback-no-5xx",
+        "rollback:suite-exception"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m7.log",
+      "duration_s": 306.2
+    },
+    {
+      "id": "m8",
+      "dir": "m8_hide_offline_banner",
+      "kind": "mutant",
+      "title": "屏蔽断线提示（横幅恒为在线）",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "browser",
+      "exit_code": 1,
+      "total_checks": 21,
+      "failed_checks": [
+        "browser:offline-banner"
+      ],
+      "expected_fail_matched": [
+        "offline-banner"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m8.log",
+      "duration_s": 363.1
+    },
+    {
+      "id": "m9",
+      "dir": "m9_trust_all_forwarded",
+      "kind": "mutant",
+      "title": "无条件信任 X-Forwarded-*",
+      "expect": "fail",
+      "start": "cold-up-upgrade",
+      "suite": "functional",
+      "exit_code": 1,
+      "total_checks": 30,
+      "failed_checks": [
+        "functional:forged-forwarded-legit-origin-rejected-api-a",
+        "functional:forged-forwarded-legit-origin-rejected-api-b"
+      ],
+      "expected_fail_matched": [
+        "forged-forwarded-legit-origin-rejected-api-a",
+        "forged-forwarded-legit-origin-rejected-api-b"
+      ],
+      "verdict": "KILLED",
+      "error": null,
+      "log": "evidence\\variant-logs\\m9.log",
+      "duration_s": 647.9
+    }
+  ],
+  "mutants_killed": 9,
+  "mutants_total": 9,
+  "equivalents_passed": 2,
+  "equivalents_total": 2,
+  "all_ok": true
+}

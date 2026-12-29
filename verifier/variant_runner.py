@@ -185,6 +185,13 @@ def main():
         if not only or meta["id"] in only or d.name in only:
             selected.append((d, meta))
     results = []
+    previous = {}
+    if only and Path(args.json).exists():
+        try:
+            old = json.loads(Path(args.json).read_text(encoding="utf-8"))
+            previous = {v["id"]: v for v in old.get("variants", [])}
+        except Exception:
+            previous = {}
     started = time.time()
     for idx, (d, meta) in enumerate(selected):
         log = LOGDIR / (meta["id"] + ".log")
@@ -194,6 +201,12 @@ def main():
         rec = run_variant(meta["id"], d, meta, idx, log)
         results.append(rec)
         print("%s %s -> %s (exit=%s, failed=%s, %.0fs)" % (meta["id"], meta["kind"], rec["verdict"], rec["exit_code"], ",".join(rec["failed_checks"][:6]) or "-", rec["duration_s"]), flush=True)
+    merged = []
+    for r in results:
+        previous[r["id"]] = r
+    if previous:
+        merged = sorted(previous.values(), key=lambda v: (0 if v["kind"] == "equivalent" else 1, v["id"]))
+        results = merged
     mutants = [r for r in results if r["kind"] == "mutant"]
     equivalents = [r for r in results if r["kind"] == "equivalent"]
     killed = sum(1 for r in mutants if r["verdict"] == "KILLED")

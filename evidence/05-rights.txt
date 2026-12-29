@@ -5,5 +5,5 @@ sbom-go: 18 modules, license files missing=none
 sbom-npm: 99 packages, bad-license=none, direct-missing=none
 license-files: 63
 original-work-statement: OK
-hygiene: files-scanned=113 hits=0
+hygiene: files-scanned=114 hits=0
 hygiene-note: excluded generated raw-log dirs evidence/variant-logs and run-logs/clean-clone (temporary build paths / client addresses from Docker output); authored code, docs, configs and evidence JSON are scanned

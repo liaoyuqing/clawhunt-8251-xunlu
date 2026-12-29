@@ -1,0 +1,28 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28270
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py upgrade
+EXIT=0
+upgrade complete: v3.4.0 is serving on http://xunlu.lvh.me:28270
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -u verifier/verify.py --suite notify --json E:\Temp\xunlu-variants\m6\variant-results.json
+EXIT=1
+==== suite: notify
+[PASS] notify:notify-start - container=a73ff0d960f580919fb37207edc85ab1ce3096a4e431084c1f6e82f71a1a70d3
+[PASS] notify:notify-killer-ran - published=8
+[PASS] notify:notify-accepted-alerts-stored - alerts=8
+[FAIL] notify:notify-exactly-two-per-alert - notifications=4
+[FAIL] notify:notify-no-loss-no-extra - offending=181
+182
+183
+184
+186
+188
+[PASS] notify:notify-unique-pairs - duplicate-pairs=0
+[PASS] notify:notify-alive - container=a73ff0d960f580919fb37207edc85ab1ce3096a4e431084c1f6e82f71a1a70d3
+---- suite notify: 5/7 passed
+VERIFY FAILED (5/7 checks, 118.2s) -> E:\Temp\xunlu-variants\m6\variant-results.json
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

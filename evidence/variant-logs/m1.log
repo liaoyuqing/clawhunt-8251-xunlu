@@ -1,0 +1,8 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c import sys; sys.path.insert(0,'verifier'); import ops; ops.set_profile('v332'); ops.build(); ops.compose(['up','-d'], timeout=900); [ops.wait_healthy(s,240) for s in ('postgres','api-a','edge')]
+EXIT=0
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/variant_probes.py replica
+EXIT=1
+{"probe": "replica", "checks": [{"name": "replica-api-a-healthy", "ok": true, "detail": "health=healthy"}, {"name": "replica-api-b-healthy", "ok": false, "detail": "health=missing"}], "passed": 1, "failed": 1}
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

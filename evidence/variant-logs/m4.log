@@ -1,0 +1,37 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28200
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -u verifier/verify.py --suite rollout --json E:\Temp\xunlu-variants\m4\variant-results.json
+EXIT=1
+==== suite: rollout
+[PASS] rollout:pre-upgrade-v332 - v332/v332
+[PASS] rollout:mixed-replica-versions - api-a=v340 api-b=v332
+[PASS] rollout:mixed-edge-login - status=200
+[PASS] rollout:mixed-v340-cache-then-v332-read - a=200 b=200 expect=60 got_a=60 got_b=60 keys1=xunlu:alerts:open:v340,xunlu:alerts:open:v1 keys2=xunlu:alerts:open:v340,xunlu:alerts:open:v1
+[PASS] rollout:mixed-v332-cache-then-v340-read - b=200 a=200 expect=60 got_b=60 got_a=60
+[PASS] rollout:mixed-ack-via-edge - status=200
+[PASS] rollout:mixed-ingest-alert - count=1
+[PASS] rollout:mixed-notify - rows=2
+[FAIL] rollout:rollout-load-traffic - total=6309 codes={200: 6309, 'exc': 10} errors=10
+[PASS] rollout:rollout-no-5xx - codes={200: 6309, 'exc': 10}
+[PASS] rollout:rollout-post-versions - v340/v340
+[PASS] rollout:rollout-no-restarts - api-a=0 api-b=0
+[PASS] rollout:rollout-inflight-telemetry - published=609 db=609 err=None
+[FAIL] rollout:suite-exception - TypeError: string indices must be integers, not 'str'
+Traceback (most recent call last):
+  File "E:\Temp\xunlu-variants\m4\verifier\verify.py", line 749, in main
+    SUITES[name](rec)
+  File "E:\Temp\xunlu-variants\m4\verifier\verify.py", line 315, in suite_rollout
+    target = sorted(alerts, key=lambda a: a["id"], reverse=True)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\xunlu-variants\m4\verifier\verify.py", line 315, in <lambda>
+    target = sorted(alerts, key=lambda a: a["id"], reverse=True)[0]
+                                          ~^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+---- suite rollout: 12/14 passed
+VERIFY FAILED (12/14 checks, 87.4s) -> E:\Temp\xunlu-variants\m4\variant-results.json
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

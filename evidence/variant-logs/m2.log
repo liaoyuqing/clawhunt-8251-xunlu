@@ -1,0 +1,24 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28230
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py upgrade
+EXIT=0
+upgrade complete: v3.4.0 is serving on http://xunlu.lvh.me:28230
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -u verifier/verify.py --suite race --json E:\Temp\xunlu-variants\m2\variant-results.json
+EXIT=1
+==== suite: race
+[PASS] race:race-reset-rows - 180
+[PASS] race:race-both-healthy - elapsed=6.8s api-a=healthy api-b=healthy
+[FAIL] race:race-no-restarts - api-a=1 api-b=0
+[FAIL] race:race-no-migration-errors - failed-markers=True
+[PASS] race:race-marker-once - 3.3.2,3.4.0
+[PASS] race:race-version-column - 1/NO
+[PASS] race:race-backfill - 1
+[PASS] race:race-ddl-objects - table=1 index=1
+---- suite race: 6/8 passed
+VERIFY FAILED (6/8 checks, 24.0s) -> E:\Temp\xunlu-variants\m2\variant-results.json
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

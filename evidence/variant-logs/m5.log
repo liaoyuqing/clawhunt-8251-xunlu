@@ -1,0 +1,12 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28220
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c import sys; sys.path.insert(0,'verifier'); import ops; ops.set_profile('v340'); ops.build(['api-a']); ops.compose(['up','-d','--no-deps','api-a'], timeout=300); ops.wait_healthy('api-a',180)
+EXIT=0
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/variant_probes.py mixed-cache
+EXIT=1
+{"probe": "mixed-cache", "checks": [{"name": "mixed-v332-cache-write", "ok": true, "detail": "b=200 n=60 expect=60"}, {"name": "mixed-v332-cache-then-v340-read", "ok": false, "detail": "a=500 n=-1 expect=60"}], "passed": 1, "failed": 1}
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

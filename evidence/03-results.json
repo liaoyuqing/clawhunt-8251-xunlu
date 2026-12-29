@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-28T14:30:29Z",
+  "generated_at": "2026-12-28T15:43:31Z",
   "suites": [
-    "rollback"
+    "functional"
   ],
   "merged_suites_from_previous_run": [
     "baseline",
     "browser",
-    "functional",
     "load",
     "notify",
     "race",
+    "rollback",
     "rollout",
     "sse"
   ],
-  "duration_seconds": 78.0,
-  "total_checks": 121,
-  "passed": 121,
+  "duration_seconds": 19.7,
+  "total_checks": 123,
+  "passed": 123,
   "failed": 0,
   "checks": [
     {
@@ -239,174 +239,6 @@
       "name": "rollout-v340-ack-through-edge",
       "ok": true,
       "detail": "status=200 version=2"
-    },
-    {
-      "suite": "functional",
-      "name": "me",
-      "ok": true,
-      "detail": "status=200"
-    },
-    {
-      "suite": "functional",
-      "name": "sites",
-      "ok": true,
-      "detail": "count=42"
-    },
-    {
-      "suite": "functional",
-      "name": "telemetry-series",
-      "ok": true,
-      "detail": "points=144"
-    },
-    {
-      "suite": "functional",
-      "name": "alerts-seeded-and-live",
-      "ok": true,
-      "detail": "all=181"
-    },
-    {
-      "suite": "functional",
-      "name": "merge-first-alert",
-      "ok": true,
-      "detail": "alert_id=182"
-    },
-    {
-      "suite": "functional",
-      "name": "merge-second-occurrence",
-      "ok": true,
-      "detail": "occurrences/version/status=2/2/open"
-    },
-    {
-      "suite": "functional",
-      "name": "merge-single-alert-row",
-      "ok": true,
-      "detail": "rows=1"
-    },
-    {
-      "suite": "functional",
-      "name": "merge-notify-once",
-      "ok": true,
-      "detail": "rows=2"
-    },
-    {
-      "suite": "functional",
-      "name": "ack-version-conflict",
-      "ok": true,
-      "detail": "status=409 body={\"alert_id\":182,\"current_version\":2,\"error\":\"version_conflict\",\"message\":\"alert version changed\"}\n"
-    },
-    {
-      "suite": "functional",
-      "name": "ack-version-to-v3",
-      "ok": true,
-      "detail": "status=200 version=3 bulletin=124"
-    },
-    {
-      "suite": "functional",
-      "name": "ack-not-overwritable",
-      "ok": true,
-      "detail": "status=409"
-    },
-    {
-      "suite": "functional",
-      "name": "ack-not-overwritable-again",
-      "ok": true,
-      "detail": "status=409"
-    },
-    {
-      "suite": "functional",
-      "name": "bulletin-pinned-version",
-      "ok": true,
-      "detail": "status=200 alert_version=3"
-    },
-    {
-      "suite": "functional",
-      "name": "bulletin-table-present",
-      "ok": true,
-      "detail": "tables=1"
-    },
-    {
-      "suite": "functional",
-      "name": "acked-immutable-in-window",
-      "ok": true,
-      "detail": "row=2/3/acked/duty03"
-    },
-    {
-      "suite": "functional",
-      "name": "bulletin-unchanged-after-events",
-      "ok": true,
-      "detail": "version=3"
-    },
-    {
-      "suite": "functional",
-      "name": "merge-window-expiry-new-alert",
-      "ok": true,
-      "detail": "first=182 second=183"
-    },
-    {
-      "suite": "functional",
-      "name": "new-alert-notify",
-      "ok": true,
-      "detail": "rows=2"
-    },
-    {
-      "suite": "functional",
-      "name": "cache-v340-key",
-      "ok": true,
-      "detail": "status=200 keys=xunlu:alerts:open:v340"
-    },
-    {
-      "suite": "functional",
-      "name": "cache-ignores-legacy-key",
-      "ok": true,
-      "detail": "status=200 count=59 expect=59"
-    },
-    {
-      "suite": "functional",
-      "name": "cache-self-heal",
-      "ok": true,
-      "detail": "status=200 count=59 expect=59"
-    },
-    {
-      "suite": "functional",
-      "name": "forged-forwarded-rejected-api-a",
-      "ok": true,
-      "detail": "status=403"
-    },
-    {
-      "suite": "functional",
-      "name": "forged-forwarded-host-spoof-rejected-api-a",
-      "ok": true,
-      "detail": "status=403"
-    },
-    {
-      "suite": "functional",
-      "name": "forged-forwarded-rejected-api-b",
-      "ok": true,
-      "detail": "status=403"
-    },
-    {
-      "suite": "functional",
-      "name": "forged-forwarded-host-spoof-rejected-api-b",
-      "ok": true,
-      "detail": "status=403"
-    },
-    {
-      "suite": "functional",
-      "name": "forged-via-edge-rejected",
-      "ok": true,
-      "detail": "status=403"
-    },
-    {
-      "suite": "functional",
-      "name": "edge-login-ok",
-      "ok": true,
-      "detail": "status=200"
-    },
-    {
-      "suite": "functional",
-      "name": "functional-healthz",
-      "ok": true,
-      "detail": "v340/v340"
     },
     {
       "suite": "race",
@@ -743,6 +575,186 @@
       "name": "rollback-sse-hello",
       "ok": true,
       "detail": "elapsed=0.02s"
+    },
+    {
+      "suite": "functional",
+      "name": "me",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "functional",
+      "name": "sites",
+      "ok": true,
+      "detail": "count=42"
+    },
+    {
+      "suite": "functional",
+      "name": "telemetry-series",
+      "ok": true,
+      "detail": "points=144"
+    },
+    {
+      "suite": "functional",
+      "name": "alerts-seeded-and-live",
+      "ok": true,
+      "detail": "all=181"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-first-alert",
+      "ok": true,
+      "detail": "alert_id=182"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-second-occurrence",
+      "ok": true,
+      "detail": "occurrences/version/status=2/2/open"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-single-alert-row",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-notify-once",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-version-conflict",
+      "ok": true,
+      "detail": "status=409 body={\"alert_id\":182,\"current_version\":2,\"error\":\"version_conflict\",\"message\":\"alert version changed\"}\n"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-version-to-v3",
+      "ok": true,
+      "detail": "status=200 version=3 bulletin=121"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-not-overwritable",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "suite": "functional",
+      "name": "ack-not-overwritable-again",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-pinned-version",
+      "ok": true,
+      "detail": "status=200 alert_version=3"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-table-present",
+      "ok": true,
+      "detail": "tables=1"
+    },
+    {
+      "suite": "functional",
+      "name": "acked-immutable-in-window",
+      "ok": true,
+      "detail": "row=2/3/acked/duty03"
+    },
+    {
+      "suite": "functional",
+      "name": "bulletin-unchanged-after-events",
+      "ok": true,
+      "detail": "version=3"
+    },
+    {
+      "suite": "functional",
+      "name": "merge-window-expiry-new-alert",
+      "ok": true,
+      "detail": "first=182 second=183"
+    },
+    {
+      "suite": "functional",
+      "name": "new-alert-notify",
+      "ok": true,
+      "detail": "rows=2"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-v340-key",
+      "ok": true,
+      "detail": "status=200 keys=xunlu:alerts:open:v340"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-ignores-legacy-key",
+      "ok": true,
+      "detail": "status=200 count=62 expect=62"
+    },
+    {
+      "suite": "functional",
+      "name": "cache-self-heal",
+      "ok": true,
+      "detail": "status=200 count=62 expect=62"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-rejected-api-a",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-host-spoof-rejected-api-a",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-legit-origin-rejected-api-a",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-rejected-api-b",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-host-spoof-rejected-api-b",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-forwarded-legit-origin-rejected-api-b",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "forged-via-edge-rejected",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "suite": "functional",
+      "name": "edge-login-ok",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "suite": "functional",
+      "name": "functional-healthz",
+      "ok": true,
+      "detail": "v340/v340"
     }
   ]
 }

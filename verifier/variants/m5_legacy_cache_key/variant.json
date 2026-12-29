@@ -1,7 +1,7 @@
 {
   "id": "m5",
   "kind": "mutant",
-  "title": "旧 Redis 键塞新信封结构",
+  "title": "旧 Redis 键塞新信封（非容错解码）",
   "expect": "fail",
   "start": "upgrade-phase1",
   "suite": "probe:mixed-cache",

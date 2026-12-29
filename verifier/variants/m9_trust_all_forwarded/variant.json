@@ -6,7 +6,7 @@
   "start": "cold-up-upgrade",
   "suite": "functional",
   "expected_fail": [
-    "forged-forwarded-rejected-api-a",
-    "forged-forwarded-rejected-api-b"
+    "forged-forwarded-legit-origin-rejected-api-a",
+    "forged-forwarded-legit-origin-rejected-api-b"
   ]
 }

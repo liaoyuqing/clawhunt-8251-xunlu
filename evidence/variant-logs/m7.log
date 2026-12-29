@@ -1,0 +1,36 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py cold-up
+EXIT=0
+cold-up complete: v3.3.2 baseline is serving on http://xunlu.lvh.me:28230
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py upgrade
+EXIT=0
+upgrade complete: v3.4.0 is serving on http://xunlu.lvh.me:28230
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -u verifier/verify.py --suite rollback --json E:\Temp\xunlu-variants\m7\variant-results.json
+EXIT=1
+==== suite: rollback
+rollback complete: v3.3.2 is serving on http://xunlu.lvh.me:28230
+[PASS] rollback:rollback-no-errors - total=3463 codes={200: 1733, 500: 1730} errors=0
+[FAIL] rollback:rollback-no-5xx - codes={200: 1733, 500: 1730}
+[PASS] rollback:rollback-versions-v332 - v332/v332
+[PASS] rollback:rollback-no-restarts - api-a=0 api-b=0
+[PASS] rollback:rollback-data-preserved - before=180/120/360 after=180/120/360
+[PASS] rollback:rollback-inflight-telemetry - published=250 db=250 err=None
+[FAIL] rollback:rollback-reads-fine - status=500 count=-1
+[FAIL] rollback:suite-exception - TypeError: string indices must be integers, not 'str'
+Traceback (most recent call last):
+  File "E:\Temp\xunlu-variants\m7\verifier\verify.py", line 748, in main
+    SUITES[name](rec)
+  File "E:\Temp\xunlu-variants\m7\verifier\verify.py", line 676, in suite_rollback
+    target = sorted(alerts, key=lambda a: a["id"], reverse=True)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Temp\xunlu-variants\m7\verifier\verify.py", line 676, in <lambda>
+    target = sorted(alerts, key=lambda a: a["id"], reverse=True)[0]
+                                          ~^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+---- suite rollback: 5/8 passed
+VERIFY FAILED (5/8 checks, 52.5s) -> E:\Temp\xunlu-variants\m7\variant-results.json
+
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe verifier/ops.py down
+EXIT=0

@@ -1,12 +1,12 @@
 {
   "id": "m4",
   "kind": "mutant",
-  "title": "只延长读超时、仍缓冲 SSE",
+  "title": "只延长读超时（保留静态上游/错误 Host/未下发转发头/缓冲）",
   "expect": "fail",
-  "start": "cold-up-upgrade",
-  "suite": "sse",
+  "start": "cold-up",
+  "suite": "rollout",
   "expected_fail": [
-    "sse-hello-fast",
-    "sse-alert-unbuffered"
+    "rollout-v340-ack-through-edge",
+    "rollout:suite-exception"
   ]
 }

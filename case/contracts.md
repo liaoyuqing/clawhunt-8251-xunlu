@@ -77,4 +77,4 @@ v3.4.0 增量（必须向后兼容）：
 - 告警卡片 `[data-testid=alert-card]`：`data-alert-id`、`data-status`、`data-severity`；等级以中文文本徽标呈现（非仅颜色）；状态文本 `未确认`/`已确认`；确认按钮 `[data-testid=ack-btn]` 可键盘聚焦并 Enter 触发；已确认显示 `[data-testid=acked-meta]`（含确认人）。
 - 筛选：`#filter-status`（open/acked/all）、`#filter-severity`（all/橙色预警/红色预警）、`#filter-site`。
 - 快报区 `[data-testid=bulletin-panel]` 只读（无可编辑控件）；条目 `[data-testid=bulletin-item]` 带 `data-alert-version`，文本含快照版本 `v{n}`。
-- SSE：`EventSource('/api/stream')`，服务端 `retry: 1500`；`onerror` 切换为断线文本；`onopen`（非首次）重新拉取 `GET /api/alerts?status=all&nocache=1` 与快报并按 `id` 去重合并；页面级未捕获异常为 0。
+- SSE：`EventSource('/api/stream')`，服务端先注册 `alerts.events` 订阅并 `Flush`，再下发 `retry: 1500` 与 `event: hello`（避免事件丢失竞态）；`onerror` 切换为断线文本；`onopen`（非首次）重新拉取 `GET /api/alerts?status=all&nocache=1` 与快报并按 `id` 去重合并；页面级未捕获异常为 0。

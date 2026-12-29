@@ -418,18 +418,22 @@ def suite_functional(rec):
     rec.check("cache-self-heal", r.status_code == 200 and isinstance(r.json(), list) and len(r.json()) == open_n, "status=%s count=%s expect=%s" % (r.status_code, len(r.json()) if r.status_code == 200 else -1, open_n))
 
     # trusted proxy boundary: forged forwarding headers from a direct peer are ignored
+    edge_host = ops.edge_url().split("://", 1)[1]
     for name, api in (("api-a", ops.api_a_url()), ("api-b", ops.api_b_url())):
         d = httpc.new_client()
         r = d.post(api + "/api/login", json={"username": "duty01", "password": httpc.DEMO_PASSWORD},
-                   headers={"Origin": "http://evil.example", "X-Forwarded-Host": "xunlu.lvh.me:8080", "X-Forwarded-Proto": "http"})
+                   headers={"Origin": "http://evil.example", "X-Forwarded-Host": edge_host, "X-Forwarded-Proto": "http"})
         rec.check("forged-forwarded-rejected-" + name, r.status_code == 403, "status=%s" % r.status_code)
         r = d.post(api + "/api/login", json={"username": "duty01", "password": httpc.DEMO_PASSWORD},
-                   headers={"Host": "xunlu.lvh.me:8080", "Origin": "http://evil.example", "X-Forwarded-Host": "xunlu.lvh.me:8080", "X-Forwarded-Proto": "http"})
+                   headers={"Host": edge_host, "Origin": "http://evil.example", "X-Forwarded-Host": edge_host, "X-Forwarded-Proto": "http"})
         rec.check("forged-forwarded-host-spoof-rejected-" + name, r.status_code == 403, "status=%s" % r.status_code)
+        r = d.post(api + "/api/login", json={"username": "duty01", "password": httpc.DEMO_PASSWORD},
+                   headers={"Origin": ops.edge_url(), "X-Forwarded-Host": edge_host, "X-Forwarded-Proto": "http"})
+        rec.check("forged-forwarded-legit-origin-rejected-" + name, r.status_code == 403, "status=%s" % r.status_code)
         d.close()
     d = httpc.new_client()
     r = d.post(base + "/api/login", json={"username": "duty01", "password": httpc.DEMO_PASSWORD},
-               headers={"Origin": "http://evil.example", "X-Forwarded-Host": "xunlu.lvh.me:8080", "X-Forwarded-Proto": "http"})
+               headers={"Origin": "http://evil.example", "X-Forwarded-Host": edge_host, "X-Forwarded-Proto": "http"})
     rec.check("forged-via-edge-rejected", r.status_code == 403, "status=%s" % r.status_code)
     d.close()
     # legit browser-style login through the edge still works
