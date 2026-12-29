@@ -28,7 +28,7 @@ def run(base_url=None, require_cache_key=True, verbose=True):
     check("me", r.status_code == 200, "status=%s" % r.status_code)
 
     bad = httpc.new_client()
-    r = httpc.login(bad, base=base, password="wrong-password")
+    r = httpc.login(bad, base=base, passcode="wrong-password")
     check("bad-password-rejected", r.status_code == 401, "status=%s" % r.status_code)
     cross = httpc.new_client()
     r = httpc.login(cross, base=base, origin_value="http://evil.example")

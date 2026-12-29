@@ -21,12 +21,12 @@ def new_client(**kw):
     return httpx.Client(**kw)
 
 
-def login(client, base=None, user="duty01", password=DEMO_PASSWORD, origin_value=None, extra_headers=None):
+def login(client, base=None, user="duty01", passcode=DEMO_PASSWORD, origin_value=None, extra_headers=None):
     base = base or ops.edge_url()
     headers = {"Origin": origin_value or origin()}
     if extra_headers:
         headers.update(extra_headers)
-    return client.post(base + "/api/login", json={"username": user, "password": password}, headers=headers)
+    return client.post(base + "/api/login", json={"username": user, "password": passcode}, headers=headers)
 
 
 def logged_client(base=None, user="duty01"):
